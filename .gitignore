@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.pyo
+*.pyd
+*.so
+.DS_Store
+*.log
+logs/
+*.db
+*.sqlite
+*.wav

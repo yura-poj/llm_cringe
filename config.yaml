@@ -1,0 +1,94 @@
+agent:
+  wake_phrases:
+    - "кислис"
+    - "кис лис"
+    - "kislis"
+    - "kyslis"
+  max_history_messages: 16
+  wake_cooldown_seconds: 1.8
+  command_confirm_timeout_seconds: 20
+  offline_fallback_reply: "Сейчас нет интернета. Могу ответить только на основе локального контекста."
+  notes_path: "notes.md"
+
+audio:
+  sample_rate_hz: 16000
+  frame_ms: 30
+  channels: 1
+  silence_timeout_ms: 900
+  max_utterance_seconds: 10
+  command_listen_seconds: 12
+  fallback_energy_threshold: 480
+  vad_aggressiveness: 2
+  calibration_seconds: 1.5
+  auto_calibration_multiplier: 2.6
+  auto_calibration_min_threshold: 350
+  auto_calibration_max_threshold: 2200
+  partial_transcribe_interval_seconds: 1.2
+
+stt:
+  wake_model: "tiny"
+  command_model: "small"
+  device: "auto"
+  compute_type: "int8"
+  language: "ru"
+  wake_beam_size: 1
+  command_beam_size: 2
+  partial_beam_size: 1
+  partial_min_seconds: 1.0
+
+wakeword:
+  engine: "openwakeword" # openwakeword | stt
+  custom_model_path: "" # путь к вашей модели openWakeWord для "Кислис"
+  threshold: 0.45
+  patience_frames: 2
+  fallback_to_stt: true
+
+ollama:
+  base_url: "http://127.0.0.1:11434"
+  model: "qwen3:4b"
+  temperature: 0.2
+  timeout_seconds: 90
+  decision_retries: 2
+  max_history_for_llm: 12
+
+web:
+  max_results: 5
+  request_timeout_seconds: 15
+  max_page_chars: 12000
+  dedupe_by_domain: true
+  allowed_schemes: ["http", "https"]
+  blocked_domains: ["localhost", "127.0.0.1", "0.0.0.0"]
+
+safety:
+  require_confirmation_for: []
+  allow_shell: false
+  allowed_shell_prefixes: []
+  trusted_domains: ["wikipedia.org"]
+  block_private_network_urls: true
+  interactive_confirmations: false
+  max_shell_output_chars: 6000
+
+memory:
+  sqlite_path: "kislis_memory.db"
+  persist_enabled: true
+  summary_trigger_messages: 20
+  summary_target_chars: 900
+
+tts:
+  enabled: true
+  provider: "system_say" # system_say | piper
+  piper_binary: "piper"
+  piper_model_path: ""
+  playback_command: "afplay"
+  playback_enabled: true
+  max_text_chars: 500
+  say_binary: "say"
+  say_voice: ""
+  say_rate: 185
+
+observability:
+  log_json: false
+  log_file: "logs/kislis.log"
+  metrics_file: "logs/metrics.json"
+  console_panel: true
+  print_partial_transcripts: true
