@@ -1,4 +1,8 @@
-from kislis_agent.text_utils import contains_wake_phrase, extract_command_after_wake
+from kislis_agent.text_utils import (
+    contains_stop_phrase,
+    contains_wake_phrase,
+    extract_command_after_wake,
+)
 
 
 def test_contains_wake_phrase_ru() -> None:
@@ -14,3 +18,7 @@ def test_extract_command_after_wake() -> None:
     out = extract_command_after_wake(text, ["кислис"])
     assert out == "открой сайт openai com"
 
+
+def test_contains_stop_phrase() -> None:
+    assert contains_stop_phrase("Стоп", ["стоп"])
+    assert contains_stop_phrase("прекрати пожалуйста", ["стоп", "прекрати"])

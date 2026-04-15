@@ -9,6 +9,8 @@ agent:
   command_confirm_timeout_seconds: 20
   offline_fallback_reply: "Сейчас нет интернета. Могу ответить только на основе локального контекста."
   notes_path: "notes.md"
+  dialogue_continuation_seconds: 30
+  stop_phrases: ["стоп", "stop", "прекрати", "хватит"]
 
 audio:
   sample_rate_hz: 16000

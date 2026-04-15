@@ -42,3 +42,20 @@ def extract_command_after_wake(text: str, wake_phrases: list[str]) -> str:
             if tail:
                 return tail
     return ""
+
+
+def contains_stop_phrase(text: str, stop_phrases: list[str]) -> bool:
+    normalized = normalize_text(text)
+    if not normalized:
+        return False
+    normalized_stop = [normalize_text(item) for item in stop_phrases if item.strip()]
+    tokens = set(normalized.split())
+    for phrase in normalized_stop:
+        if not phrase:
+            continue
+        if " " in phrase:
+            if phrase in normalized:
+                return True
+        elif phrase in tokens:
+            return True
+    return False

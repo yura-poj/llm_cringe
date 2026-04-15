@@ -19,6 +19,10 @@ class AgentConfig:
         "Сейчас нет интернета. Могу ответить только на основе локального контекста."
     )
     notes_path: str = "notes.md"
+    dialogue_continuation_seconds: int = 30
+    stop_phrases: list[str] = field(
+        default_factory=lambda: ["стоп", "stop", "прекрати", "хватит"]
+    )
 
 
 @dataclass

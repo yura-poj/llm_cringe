@@ -25,3 +25,11 @@ class WakeEvent:
     triggered: bool
     inline_command: str = ""
     reason: str = ""
+
+
+@dataclass
+class ListenerEvent:
+    type: str
+    text: str = ""
+    reason: str = ""
+    partial: str = ""

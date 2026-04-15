@@ -42,6 +42,9 @@ def main() -> int:
         orchestrator.run_forever()
     except KeyboardInterrupt:
         print("\n[agent] Остановлен пользователем.")
+    except Exception as exc:
+        print(f"\n[agent] Остановка из-за ошибки: {exc}")
+        return 1
     return 0
 
 
